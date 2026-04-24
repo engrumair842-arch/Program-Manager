@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Manager (Hyperscale Data Centers)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0B1F3A;
+    --blue:   #1A4B8C;
+    --mid:    #2E75B6;
+    --accent: #00C2CB;
+    --light:  #F0F6FF;
+    --white:  #FFFFFF;
+    --gray:   #6B7A90;
+    --border: #D0DFF0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #EBF2FA;
+    color: #1A2A3A;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    animation: fadeUp .6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .header {
+    background: var(--navy);
+    border-radius: 16px 16px 0 0;
+    padding: 44px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,194,203,.18) 0%, transparent 70%);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--mid));
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(0,194,203,.15);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,194,203,.3);
+    margin-bottom: 16px;
+  }
+
+  .job-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+  }
+
+  .meta-bar {
+    background: var(--blue);
+    padding: 18px 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: rgba(255,255,255,.75);
+  }
+  .meta-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .meta-item strong { color: var(--white); font-weight: 500; }
+
+  .body {
+    background: var(--white);
+    padding: 44px 48px;
+    display: grid;
+    gap: 36px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .summary-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #2A3A4A;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .info-card {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .info-card .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 4px;
+  }
+  .info-card .value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+
+  .resp-group { margin-bottom: 24px; }
+  .resp-group:last-child { margin-bottom: 0; }
+
+  .group-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--light);
+    border-left: 3px solid var(--accent);
+    padding: 7px 12px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 12px;
+  }
+
+  .resp-list, .qual-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .resp-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #2A3A4A;
+  }
+
+  .resp-list li::before {
+    content: '';
+    width: 7px; height: 7px;
+    min-width: 7px;
+    border-radius: 2px;
+    background: var(--accent);
+    margin-top: 7px;
+  }
+
+  .qual-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #2A3A4A;
+  }
+
+  .qual-list li::before {
+    content: '✓';
+    color: var(--mid);
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 2px;
+    min-width: 16px;
+  }
+
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-pill {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--blue);
+    transition: background .2s, border-color .2s;
+    cursor: default;
+  }
+  .skill-pill:hover {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+  }
+
+  .footer {
+    background: var(--navy);
+    border-radius: 0 0 16px 16px;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer .f-left, .footer .f-right {
+    font-size: 12px;
+    color: rgba(255,255,255,.45);
+  }
+  .footer strong { color: rgba(255,255,255,.75); }
+
+  @media (max-width: 600px) {
+    .header, .body, .meta-bar, .footer { padding-left: 24px; padding-right: 24px; }
+    .job-title { font-size: 26px; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="tag">Program &amp; Project Management</div>
+    <h1 class="job-title">Program Manager<br>(Hyperscale Data Centers)</h1>
+  </div>
+
+  <!-- META BAR -->
+  <div class="meta-bar">
+    <div class="meta-item"><span class="dot"></span><strong>Department:</strong>&nbsp; PMO – Program &amp; Project Management</div>
+    <div class="meta-item"><span class="dot"></span><strong>Employment:</strong>&nbsp; Full-Time</div>
+    <div class="meta-item"><span class="dot"></span><strong>Experience:</strong>&nbsp; 8+ Years</div>
+    <div class="meta-item"><span class="dot"></span><strong>Certifications:</strong>&nbsp; PgMP &amp; PMP Required</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- Summary -->
+    <div>
+      <div class="section-label">Position Summary</div>
+      <p class="summary-text">
+        The Program Manager – Hyperscale Data Centers is a core delivery role within AFL's hyperscale PMO, responsible for managing a collection of interrelated fiber infrastructure projects across one or more hyperscale data center campus environments. Reporting to the Program Director, this role owns the integrated delivery of bulk fiber splicing, inside and outside plant (ISP/OSP) fiber installation, testing, troubleshooting, and data center interconnect work across multiple concurrent project workstreams. The Program Manager coordinates interdependent projects, manages cross-functional dependencies, tracks program success metrics, and serves as the primary operational point of contact for hyperscale clients at the program level. This is a hands-on delivery leadership role that bridges PMO governance with field execution — ensuring every project within the program is aligned, on schedule, within budget, and meeting AFL's quality and safety standards.
+      </p>
+    </div>
+
+    <!-- Position Details -->
+    <div>
+      <div class="section-label">Position Details</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Location</div>
+          <div class="value">Field Sites / Data Center Campuses</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Certifications Required</div>
+          <div class="value">PgMP &amp; PMP Required · BICSI RCDD a Strong Plus</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Minimum Experience</div>
+          <div class="value">8+ years Program / Project Management · 3+ years Hyperscale or Fiber Infrastructure</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Education</div>
+          <div class="value">Bachelor's in Electrical, Telecom, or Civil Engineering · Construction Management Accepted · Master's Preferred</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsibilities -->
+    <div>
+      <div class="section-label">Key Responsibilities</div>
+
+      <div class="resp-group">
+        <div class="group-title">Program Planning &amp; Integrated Delivery</div>
+        <ul class="resp-list">
+          <li>Own end-to-end delivery of a hyperscale fiber program — integrating multiple concurrent project workstreams covering bulk fiber splicing, ISP/OSP installation, OTDR testing, loss analysis, and campus interconnect work across one or more data center campuses</li>
+          <li>Develop and maintain a comprehensive, integrated program plan including master schedule, resource allocation, milestone map, risk register, and dependency matrix aligned to client commitments and AFL's delivery standards</li>
+          <li>Coordinate interdependent projects within the program — managing sequencing, handoff points, shared resource conflicts, and cross-project dependencies to ensure smooth, uninterrupted delivery flow</li>
+          <li>Translate client scope requirements and engineering packages into detailed execution plans, assigning work packages to Project Managers and field leads with clear scope, schedule, and quality expectations</li>
+          <li>Lead program kickoff meetings, weekly delivery reviews, and milestone gate reviews, ensuring all project teams are aligned and delivery progress is accurately tracked and reported</li>
+          <li>Manage the full program lifecycle from initiation and mobilization through execution, testing, punch list resolution, documentation, and formal program closeout and client turnover</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Technical Oversight &amp; Field Coordination</div>
+        <ul class="resp-list">
+          <li>Apply strong working knowledge of fiber optic infrastructure — including fusion splicing, ribbon splicing, OSP aerial and underground installation, ISP cable pulling and termination, MMR connectivity, OTDR testing, and optical loss analysis — to guide program execution and resolve technical challenges in the field</li>
+          <li>Review and interpret construction drawings, splice diagrams, engineering packages, and fiber characterization test results, coordinating with engineering and field teams to address discrepancies and maintain schedule integrity</li>
+          <li>Conduct and oversee regular site visits to hyperscale data center campuses, inspecting installation quality, monitoring crew productivity, and ensuring field activities align with the approved program plan</li>
+          <li>Coordinate with AFL's engineering, field operations, procurement, and QA/QC teams to ensure integrated and seamless program execution from mobilization through turnover</li>
+          <li>Supervise and support Project Managers and field leads assigned to the program, providing technical guidance, escalation support, and delivery accountability across all active workstreams</li>
+          <li>Ensure all field activities comply with TIA/EIA, BICSI, NEC, NESC, and OSHA standards, as well as AFL's internal quality and safety requirements</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Interdependency &amp; Risk Management</div>
+        <ul class="resp-list">
+          <li>Identify, document, and actively manage cross-project interdependencies, resource conflicts, schedule risks, and critical path threats across all workstreams within the program</li>
+          <li>Maintain a live program risk register — proactively assessing risks to schedule, budget, scope, and quality, and driving timely mitigation actions before risks escalate to the Program Director or client</li>
+          <li>Track program success metrics including schedule performance index (SPI), cost performance index (CPI), milestone adherence, quality defect rates, and safety incidents, and report these to the Program Director on a regular cadence</li>
+          <li>Manage the program change control process — evaluating scope change requests for schedule, budget, and resource impacts and coordinating approvals with the Program Director and client representatives</li>
+          <li>Facilitate rapid escalation of critical issues to the Program Director and VP of Program Management when risks exceed program-level authority to resolve</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Client Engagement &amp; Stakeholder Management</div>
+        <ul class="resp-list">
+          <li>Serve as the primary operational point of contact for the hyperscale client at the program level — managing day-to-day client communication, progress updates, and issue resolution with professionalism and urgency</li>
+          <li>Lead regular client-facing program status meetings, presenting delivery performance, milestone progress, risk status, and upcoming workstream plans with clarity and confidence</li>
+          <li>Build and sustain strong working relationships with client program managers, site operations teams, general contractors, and third-party vendors on the data center campus</li>
+          <li>Coordinate with AFL's commercial and contracts team on change order submissions, RFI responses, and SLA compliance tracking at the program level</li>
+          <li>Support the Program Director and VP of Program Management in client executive reviews by providing accurate, well-structured program status data and delivery narratives</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Budget Management &amp; Cost Control</div>
+        <ul class="resp-list">
+          <li>Own the program budget — tracking expenditures against the approved baseline, forecasting cost-to-complete, and reporting cost performance to the Program Director on a regular basis</li>
+          <li>Monitor labor, material, and subcontractor costs across all project workstreams within the program, identifying variances early and implementing corrective actions to protect program profitability</li>
+          <li>Conduct earned value analysis (EVM) at the program level, producing accurate SPI, CPI, and EAC reporting for internal and client-facing financial reviews</li>
+          <li>Review and approve subcontractor invoices, material requisitions, and change order cost estimates in coordination with the Program Director and AFL's procurement team</li>
+          <li>Support the development of project cost estimates and bid packages for new hyperscale program opportunities in collaboration with the business development and estimating teams</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Reporting, Documentation &amp; Quality Assurance</div>
+        <ul class="resp-list">
+          <li>Produce accurate, timely, and well-structured program status reports, dashboards, and milestone briefings for internal and client-facing audiences using AFL's PPM tools and reporting standards</li>
+          <li>Ensure full documentation integrity across all projects within the program — including as-built drawings, splice records, OTDR test reports, inspection logs, punch lists, and formal turnover packages</li>
+          <li>Oversee the quality control and acceptance process for all fiber installation, splicing, and testing deliverables within the program, ensuring all work meets client specifications and AFL quality standards before sign-off</li>
+          <li>Maintain program schedules in Oracle Primavera P6 or MS Project, keeping baselines current and providing accurate look-ahead forecasts to support resource planning and delivery commitments</li>
+          <li>Capture and document lessons learned at the program level and contribute to AFL's continuous improvement initiatives and PMO methodology refinements</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Qualifications -->
+    <div>
+      <div class="section-label">Qualifications &amp; Requirements</div>
+      <ul class="qual-list">
+        <li>Bachelor's degree in Electrical Engineering, Telecommunications Engineering, or Civil/Construction Engineering required; Master's degree in Engineering or Project Management preferred</li>
+        <li>8+ years of progressive program and project management experience, with demonstrated success managing multiple concurrent complex programs</li>
+        <li>3+ years of direct experience in hyperscale data center delivery, fiber optic infrastructure programs, or critical facility construction environments</li>
+        <li>PgMP and PMP certification required; BICSI RCDD, AACE, or Six Sigma credentials are a strong plus</li>
+        <li>Deep technical knowledge of fiber optic infrastructure including fusion splicing, ribbon splicing, OSP/ISP installation, OTDR testing, optical loss analysis, and data center interconnect environments</li>
+        <li>Proven ability to coordinate interdependent projects across multiple concurrent workstreams while managing cross-functional teams, subcontractors, and client stakeholders</li>
+        <li>Strong financial management skills including program budget ownership, earned value analysis (EVM), cost forecasting, and variance reporting</li>
+        <li>Proficiency in scheduling platforms including Oracle Primavera P6 and MS Project, with experience maintaining integrated program schedules and look-ahead plans</li>
+        <li>Working knowledge of fiber and data center construction standards including TIA/EIA, BICSI, NEC, NESC, and OSHA safety regulations</li>
+        <li>Ability to read, interpret, and review fiber construction drawings, splice diagrams, engineering packages, and OTDR/characterization test results</li>
+        <li>Strong client-facing communication and presentation skills with the ability to manage day-to-day client relationships at the program level</li>
+        <li>Willingness to travel regularly to hyperscale data center campus sites and AFL field operations locations as required by program delivery needs</li>
+      </ul>
+    </div>
+
+    <!-- Skills -->
+    <div>
+      <div class="section-label">Core Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-pill">Program Delivery</span>
+        <span class="skill-pill">Hyperscale Data Centers</span>
+        <span class="skill-pill">Fiber Splicing (Fusion &amp; Ribbon)</span>
+        <span class="skill-pill">OSP/ISP Installation</span>
+        <span class="skill-pill">OTDR Testing &amp; Loss Analysis</span>
+        <span class="skill-pill">Interdependency Management</span>
+        <span class="skill-pill">Integrated Scheduling</span>
+        <span class="skill-pill">Oracle Primavera P6</span>
+        <span class="skill-pill">Earned Value Management</span>
+        <span class="skill-pill">Risk Management</span>
+        <span class="skill-pill">Client Engagement</span>
+        <span class="skill-pill">Change Control</span>
+        <span class="skill-pill">Subcontractor Coordination</span>
+        <span class="skill-pill">QA/QC Oversight</span>
+        <span class="skill-pill">Safety &amp; Compliance</span>
+        <span class="skill-pill">Program Reporting</span>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="f-left">Hyperscale PMO &nbsp;·&nbsp; <strong>Job Description #04 of 18</strong></div>
+    <div class="f-right">April 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
